@@ -1,0 +1,80 @@
+/* Modern euchre simulator containers */
+#hand-picker, #sim-controls, #results {
+       max-width: 900px;
+       margin: 24px auto;
+       background: #fff;
+       color: #222;
+       border-radius: 10px;
+       padding: 24px;
+       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+h1 { text-align: center; margin-top: 24px; }
+button { font-size: 16px; padding: 6px 16px; margin: 6px; border-radius: 6px; border: none; background: #2a7b2f; color: #fff; cursor: pointer; }
+button:hover { background: #256b29; }
+select { font-size: 16px; margin: 6px; }
+
+/* Card style (merged with your previous .card) */
+.card {
+       display: inline-block;
+       background: #fff;
+       color: #222;
+       border: 1px solid #333;
+       border-radius: 6px;
+       padding: 8px 10px;
+       margin: 6px;
+       font-weight: bold;
+       font-size: 18px;
+       min-width: 48px;
+       min-height: 36px;
+       text-align: center;
+       box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+       cursor: pointer;
+       transition: box-shadow 0.2s;
+}
+.card.locked { background: #e0e0e0; color: #888; border: 2px solid #888; cursor: not-allowed; }
+.card.selected { border: 2px solid #2a7b2f; box-shadow: 0 0 8px #2a7b2f44; }
+.card.led-card { background: #fff59d; border: 3px solid #fbc02d; box-shadow: 0 0 8px rgba(251, 192, 45, 0.8); }
+.suit.hearts, .suit.diamonds { color: red; }
+.suit.clubs, .suit.spades { color: black; }
+
+/* Drag and drop highlight */
+.drop-target { outline: 2px dashed #2a7b2f; background: #eaffea; }
+/* Include symbol-capable fallbacks so suit glyphs render across platforms */
+body { font-family: Arial, 'Segoe UI Symbol', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; text-align: center; background:#2a7b2f; color:white; }
+/* Larger table so top/bottom players have room */
+#table { margin: 20px auto; width: 920px; height: 600px; position: relative; border-radius: 12px; background: green; padding: 18px; box-sizing: border-box; }
+.player { position: absolute; padding: 5px; background: rgba(255,255,255,0.9); border-radius: 10px; text-align:center; }
+#p0 { bottom: 10px; left: 50%; transform: translateX(-50%); }   /* Bottom center */
+#p2 { top: 10px; left: 50%; transform: translateX(-50%); }      /* Top center */
+#p1 { top: 50%; right: 18px; transform: translateY(-50%); display:flex; flex-direction: column; gap:8px; } /* Right middle */
+#p3 { top: 50%; left: 18px; transform: translateY(-50%); display:flex; flex-direction: column; gap:8px; }  /* Left middle */
+
+.card { display: inline-block; background: white; color:black; border:1px solid #333; border-radius:6px;
+       padding:8px 10px; margin:6px; cursor:pointer; font-weight:bold; font-size:18px; transition: all 0.2s ease; min-width:48px; min-height:36px; text-align:center; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+
+/* Hand layout: make cards wrap and allow scrolling when needed */
+.hand { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center; margin-top:6px; }
+
+/* Left/right players: stack cards vertically and allow scrolling if too many */
+#p1 .hand, #p3 .hand { flex-direction:column; overflow-y:auto; padding-right:6px; }
+
+/* Top/bottom players: give much more horizontal room and allow wrapping/scrolling */
+#p0 .hand, #p2 .hand { max-width:860px; overflow-x:auto; padding-bottom:6px; }
+
+/* Ensure side-player cards render horizontally (normal orientation) */
+#p1 .card, #p3 .card { transform: none; font-size:18px; padding:8px 10px; min-width:48px; min-height:36px; }
+
+/* Center trick area: show flipped card and any played cards */
+#trick { position: absolute; top:50%; left:50%; transform: translate(-50%, -50%); width: 260px; height: 180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+
+.flipped-card { border:2px solid #222; background:#fffbe6; box-shadow:0 4px 8px rgba(0,0,0,0.25); padding:10px 12px; font-size:20px; min-width:64px; }
+.trick-cards { display:flex; gap:8px; align-items:center; justify-content:center; }
+
+/* Suit coloring */
+.suit.hearts, .suit.diamonds { color: red; }
+.suit.clubs, .suit.spades { color: black; }
+
+#trick { position: absolute; top:50%; left:50%; transform: translate(-50%, -50%); width: 220px; height: 160px; }
+
+.dealer { display:inline-block; width:16px; height:16px; border:1px solid #000; border-radius:50%; text-align:center; line-height:16px; font-weight:bold; margin-left:3px; background:white; color:black; }
+.winner { background-color: yellow; border:2px solid orange; border-radius:5px; }
